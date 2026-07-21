@@ -27,9 +27,45 @@ public class Videoclub {
         }
     }
 
+    public void eliminarPersona(int dni) {
+        Persona p = buscarPersonaPorDni(dni);
+        if (p != null) {
+            personas.remove(p);
+            repoPersonas.guardar(personas);
+        }
+    }
+
+    public void actualizarPersona(int dniOriginal, Persona nuevaPersona) {
+        for (int i = 0; i < personas.size(); i++) {
+            if (personas.get(i).getDni() == dniOriginal) {
+                personas.set(i, nuevaPersona);
+                repoPersonas.guardar(personas);
+                return;
+            }
+        }
+    }
+
     public void agregarContenido(Contenido c) {
         catalogo.add(c);
         repoCatalogo.guardar(catalogo);
+    }
+
+    public void eliminarContenido(int id) {
+        Contenido c = buscarContenidoPorId(id);
+        if (c != null) {
+            catalogo.remove(c);
+            repoCatalogo.guardar(catalogo);
+        }
+    }
+
+    public void actualizarContenido(int idOriginal, Contenido nuevoContenido) {
+        for (int i = 0; i < catalogo.size(); i++) {
+            if (catalogo.get(i).getId() == idOriginal) {
+                catalogo.set(i, nuevoContenido);
+                repoCatalogo.guardar(catalogo);
+                return;
+            }
+        }
     }
 
     public List<Persona> getPersonas() {
@@ -84,7 +120,7 @@ public class Videoclub {
         repoCatalogo.guardar(catalogo);
     }
 
-    private Persona buscarPersonaPorDni(int dni) {
+    public Persona buscarPersonaPorDni(int dni) {
         for (Persona p : personas) {
             if (p.getDni() == dni) return p;
         }
@@ -94,6 +130,13 @@ public class Videoclub {
     private Contenido buscarContenidoPorTitulo(String titulo) {
         for (Contenido c : catalogo) {
             if (c.getTitulo().equalsIgnoreCase(titulo)) return c;
+        }
+        return null;
+    }
+
+    public Contenido buscarContenidoPorId(int id) {
+        for (Contenido c : catalogo) {
+            if (c.getId() == id) return c;
         }
         return null;
     }
